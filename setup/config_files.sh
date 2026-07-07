@@ -5,6 +5,8 @@
 mkdir $HOME/tmp 2>/dev/null; 
 mkdir $HOME/tmp/zz_old 2>/dev/null; 
 mkdir $HOME/.config 2>/dev/null; 
+mkdir $HOME/.config/completions 2>/dev/null; 
+mkdir $HOME/gh 2>/dev/null; 
 ####
 hash sudo 2>/dev/null && [ "$UID" != "0" ] && sudo="sudo"; 
 ####
@@ -41,16 +43,12 @@ cp -b $start/c/copy/$q/* -t $HOME/.config/$q/ -r --backup --suffix="_bu__$(date 
 # sleep .05; 
 printf %b "\n\e[0m"; echo "updated"; printf %b "\e[38;5;$((qq++))m $q"; 
 done; 
-
 ####
-
 [ $PREFIX ] && linksf="$HOME/.links" || linksf="$HOME/.links2"; 
 mkdir $linksf 2>/dev/null; 
 ln -s $start/c/links2/* -t $linksf --backup; 
-
 mkdir $HOME/bin 2>/dev/null; 
 ln -s $start/c/ssss.sh $HOME/bin/ssss.sh 2>/dev/null; 
-
 printf %b "${PATH}:${HOME}/.local/bin:${HOME}/bin" > $HOME/.config/path.sh; 
 chmod 775 $HOME/.config/path.sh; 
 printf %b "\n\e[0m\n"; 

@@ -18,6 +18,7 @@ else
 ####
 if [ -e "/sys/class/power_supply/battery/status" ]; then 
 printf -v "batstat" "/sys/class/power_supply/battery/status"; 
+# /sys/class/power_supply/battery/uevent
 printf -v "batcap" "/sys/class/power_supply/battery/capacity"; 
 elif [ -e "/sys/class/power_supply/BAT0/status" ]; then 
 printf -v "batstat" "/sys/class/power_supply/BAT0/status"; 
@@ -30,7 +31,7 @@ fi; fi;
 ####
 if [ -e "$batcap" ]; then 
 [ -z "$PREFIX" ] && cat $batcap > "$HOME/logs/zz/b/bp.log" &>/dev/null; 
-[ -z "$PREFIX" ] && cat $batstat > "$HOME/logs/zz/b/battery.log" &>/dev/null; 
+[ -z "$PREFIX" ] && cat $batstat > "$HOME/logs/zz/b/braw.log" &>/dev/null; 
 batp="$(cat $batcap)" && grep -wqi "Charging" "$batstat" && \
 bcharge="\e[0m\e[38;5;42;1m" || bcharge="\e[0m\e[2m"; 
 bcolor="$(printf %b "$((batp / 10 * 4 + 124 - 4))"|tee ~/logs/zz/b/bcolor.log)"; 
