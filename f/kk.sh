@@ -48,7 +48,7 @@ mkdir $HOME/logs $HOME/tmp $HOME/gh $HOME/dl $HOME/bin $HOME/img $HOME/.config 2
 mkdir $HOME/logs/zz 2>/dev/null; 
 mkdir $HOME/logs/zz/b $HOME/logs/zz/ip 2>/dev/null; 
 ####
-. $HOME/zz/f/dfree.sh > $logs/zz/dfree.log & disown; 
+# . $HOME/zz/f/dfree.sh > $logs/zz/dfree.log & disown; 
 . $HOME/zz/i/colors/coala.sh; 
 ####
 if echo $HOME|grep -w "termux" -q; 
