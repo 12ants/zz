@@ -2,11 +2,11 @@
 # very good bash enviorment 
 ###################
 case $- in *i*) ;; *) return;; esac; 
-[ -z "${TMUX}" ] && exec tmux; 
+[ -z "${TMUX}" ] && tmux; 
 ###################
 ###################
 # pgrep -o "tmux" &>/dev/null || exec tmux; 
-pgrep -o "tmux" &>/dev/null || exec tmux; 
+pgrep -o "tmux" &>/dev/null || tmux; 
 [ -z "${TMUX}" ] && tmux; 
 ###################
 shopt -s histappend; shopt -s histverify; 
