@@ -12,14 +12,14 @@
 #--italic-text=always
 
 # Uncomment the following line to disable automatic paging:
-# --paging=never
+--paging=always
 
 # Uncomment the following line if you are using less version >= 551 and want to
 # enable mouse scrolling support in `bat` when running inside tmux. This might
 # disable text selection, unless you press shift.
 
 
-# --pager="less --mouse -R --file-size --tilde --squeeze-blank-lines --use-color -DPWm$ --clear-screen --incsearch --prompt="'"%F[/]search [n]ext [p]rev ?f%f .?n?m(%T %i of %m) ..?lt %lt-%lb?L/%L. :byte %bB?s/%s.  .?e(END)  ?x-  Next\:   %x.:?pB  %pB\%..%t"'""
+--pager="less --mouse -R --file-size --tilde --squeeze-blank-lines --use-color -DPWm$ --clear-screen --incsearch --prompt="'"%F[/]search [n]ext [p]rev ?f%f .?n?m(%T %i of %m) ..?lt %lt-%lb?L/%L. :byte %bB?s/%s.  .?e(END)  ?x-  Next\:   %x.:?pB  %pB\%..%t"'""
 
 # --decorations auto
 

@@ -155,7 +155,7 @@ esac;
 ####
 cmd bo ${{ 
 ##
-ft="$(file -b $f)"; 
+ft="$(file -i $f)"; 
 ####
 # case in "${ft}"; do 
 # text) ;; 
