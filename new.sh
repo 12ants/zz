@@ -14,12 +14,13 @@ shopt -s histappend; shopt -s histverify;
 ###################
 export IFS=$' \n\t' PROMPT_COMMAND="" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" email='leonel@ik.me' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz" HISTTIMEFORMAT=; 
 ###################
-[ -e "$HOME/gh/appi/appi.sh" ] && . "$HOME/gh/appi/appi.sh"; 
+[ -x "$HOME"/gh/appi/appi.sh ] && source "$HOME"/gh/appi/appi.sh; 
 ###################
 for i in ${zz:-${HOME}/zz}/f/*.sh; do . $i; done; 
 ###################
 . ~/zz/alias.sh; 
 . ~/zz/_ps1.sh; 
+
 ###################
 # hash sudo 2>/dev/null && 
 [ -z "${PREFIX}" ] && [ "${UID}" != 0 ] && export sudo="sudo"; 
