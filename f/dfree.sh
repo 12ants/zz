@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 dfree() { 
 ####
-local IFS=$'\n\t ' l="·" o="0" dk=(028 114 151 152 247 143 220 209 200 196); 
+local IFS=$'\n\t ' l=":" o="0" dk=(028 114 151 152 247 143 220 209 200 196); 
 ####
 [ -n "$PREFIX" ] && df=($(df -H|grep -E '(fuse)'|grep -vE '(0000000000)'|column --table --table-columns "FS,TOT,USE,FREE,PER,Mounted,00%" --table-order 1,6,2,3,4)); 
 [ -z "$PREFIX" ] && df=($(df -H|grep -vE '(tmpfs|efivar|none|Size|boot)'|column --table --table-columns "FS,TOT,USE,FREE,PER,Mounted,00%" --table-order 1,6,2,3,4)); 

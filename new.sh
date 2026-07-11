@@ -41,5 +41,5 @@ wlan="$(cat $HOME/logs/zz/wlan.log)"; idn1="${wlan/*./}"; idn="$(($(printf %b "$
 ####
 _model() { [ $PREFIX ] && modo=($(getprop|grep -E 'vendor.manufacturer|product.manufacturer' -m1 -A1 --group-separator=''|cut -f2- -d' '|tr -s "\n[]" " "; )); [ -z $PREFIX ] && [ -e /sys/devices/virtual/dmi/id/product_family ] && modo=($(for bb in product_family board_vendor board_name bios_vendor sys_vendor; do cat /sys/devices/virtual/dmi/id/${bb} 2>/dev/null|grep -v "O.E.M."; done|uniq -u|tr -s "\n" " ")); moda="$(printf %b "${modo}"|tr -d "[]"|head -c14)"; model="${moda/%\ /}"; printf %b "${modo[*]}"|tee $HOME/logs/zz/model.log; }; 
 ####
-_model; 
+_model; echo 
 ####
