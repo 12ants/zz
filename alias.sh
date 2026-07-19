@@ -205,3 +205,4 @@ alias tmux_new_server='$sudo rm -rf $sudo $PREFIX/tmp/tmux.* 2>/dev/new || $sudo
 alias deply="npm run deploy" 
 alias fd=fdfind
 alias psa='ps co %mem,%cpu,s,comm --sort %mem'
+alias gh_release_download='gh release download "$(gh release list --exclude-drafts --exclude-pre-releases --limit 1|tail -n1|cut -f1 -d$'"'\t'"')" --pattern="*86_64*" --clobber --dir ./rel && cd ./rel && unzip "$(ls -rt1|tail -n1)"'; 
