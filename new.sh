@@ -12,7 +12,7 @@ case $- in *i*) ;; *) return;; esac 2>/dev/null;
 ###################
 shopt -s histappend; shopt -s histverify; 
 ###################
-export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" email='leonel@ik.me' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz" HISTTIMEFORMAT=; 
+export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" email='leonljunghorn@gmail.com' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz" HISTTIMEFORMAT=; 
 [ -z "${PREFIX}" ] && [ "${UID}" != 0 ] && export sudo="sudo"; 
 ###################
 [ -x "$HOME"/gh/appi/appi.sh ] && source "$HOME"/gh/appi/appi.sh; 
