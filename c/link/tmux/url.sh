@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 ##### urla for tmux
-urla () { local IFS=$' \n\t'; unset -v uhl;
+urla () { local IFS=$'\n\t '; unset -v uhl;
 url=($(for i in $(tmux list-panes | cut -c1); do tmux capture-pane -Jpt$i;
 done | grep -oE '(http|https?):\/\/.*[^>]' 2> /dev/null || return 1)) || return 0;
 [ $url ] && uurl=($(printf %b "${url[*]}" | tr -s " ;\"\'" "\n" | grep -E "http*" | uniq));
