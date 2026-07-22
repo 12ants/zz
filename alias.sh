@@ -24,6 +24,8 @@ printf %b " done\n";
 '; 
 ####
 ####
+unset -f hh 2>/dev/null; 
+alias hh='HISTTIMEFORMAT='%y-%m-%d%t%H:%M:%S%t'; history -as "$(history|tac|fzf --wrap-sign "" --wrap --height "5%" --with-nth "4.." --accept-nth "4.."  --info inline --info-command "echo {3,2,1}")"; unset HISTTIMEFORMAT'; 
 # alias kk='fmt -g 66|col -xb|bat -pfljava --theme DarkNeon'; 
 # alias note='gh gist edit 8096c8b7823e461d170339f63b611645'; 
 alias zztop='ps -aux --sort="%mem"|tail -n12|bat -ppfljs|fzf'; 
