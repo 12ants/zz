@@ -205,9 +205,10 @@ export IFS=$' \n\t';
 ###################
 #### PATH #########
 ####
-printf %b "$PATH"|sed -e "s/\:/\n/g"|sort -u > $HOME/.config/path2.sh; 
-export PATH="$(cat $HOME/.config/path2.sh|tr -s "\n" ":"|sed -e "s/\:$//g")"; 
-rm $HOME/.config/path2.sh 2>/dev/null; 
+# printf %b "$PATH"|sed -e "s/\:/\n/g"|sort -u > $HOME/.config/path2.sh; 
+# rm $HOME/.config/path2.sh 2>/dev/null; 
+# export PATH="$(cat $HOME/.config/path2.sh|tr -s "\n" ":"|sed -e "s/\:$//g")"; 
+# # [ -s $HOME/.config/path.sh ] && export PATH=$(cat $HOME/.config/path.sh); 
 ###################
 # for i in $HOME/zz/f/*.sh; do . $i; done; 
 # gh auth status 2>&1|grep -e "true" -B1 --color=auto|col -xb|cut -f9 -d" "|tr -d "\n" > $logs/zz/gh_log.log & disown; 
@@ -231,7 +232,6 @@ export IFS=$' \n\t';
 [ -x $HOME/.config/cloudflare_id.conf ] && . $HOME/.config/cloudflare_id.conf 2>/dev/null; 
 [ -d $HOME/.config/api ] && for i in $HOME/.config/api/*.sh; do . $i 2>/dev/null; done; 
 [ -s $HOME/.config/lesskey ] || ln -s $HOME/zz/c/lesskey $HOME/.config/lesskey; 
-[ -s $HOME/.config/path.sh ] && export PATH=$(cat $HOME/.config/path.sh); 
 ####
 }; 
 

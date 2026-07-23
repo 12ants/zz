@@ -14,6 +14,14 @@ uname -a;
 shopt -s histappend; shopt -s histverify; 
 ###################
 export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" email='leonljunghorn@gmail.com' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz" HISTTIMEFORMAT=; 
+###################
+###################
+# printf %b "$PATH"|sed -e "s/\:/\n/g"|sort -u > $HOME/.config/path2.sh; 
+# rm $HOME/.config/path2.sh 2>/dev/null; 
+# export PATH="$(cat $HOME/.config/path2.sh|tr -s "\n" ":"|sed -e "s/\:$//g")"; 
+# [ -s $HOME/.config/path.sh ] && export PATH=$(cat $HOME/.config/path.sh); 
+###################
+###################
 [ -z "${PREFIX}" ] && [ "${UID}" != 0 ] && export sudo="sudo"; 
 ###################
 [ -x "$HOME"/gh/appi/appi.sh ] && source "$HOME"/gh/appi/appi.sh; 
