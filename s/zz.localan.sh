@@ -1,13 +1,11 @@
 #!/bin/bash
 ## discover lan w ping & ssh 
 localan() { 
-local IFS=$' \n\t'; ipf="$HOME/logs/zz/iplocal"; 
-mkdir -p $ipf 2>/dev/null; rm $ipf/* 2>/dev/null;  
-####
-wlan="$(cat $HOME/logs/wlan.log)"; 
+local IFS=$' \n\t'; ipf="${HOME}/logs/zz/iplocal"; 
 c6='\e[96m--\e[0m'; c5='    \e[96m--\e[0m'; 
-[ -s "$HOME/logs/zz/wlan.log" ] || iploc="192.168.0.0"
-iploc="$(cat $HOME/logs/zz/wlan.log)"; 
+mkdir -p ${ipf} 2>/dev/null; rm ${ipf}/* 2>/dev/null;  
+####
+[ -s "${HOME}/logs/zz/wlan.log" ] && iploc="$(cat ${HOME}/logs/zz/wlan.log)" || iploc="192.168.0.0"; 
 # printf %b "\n\n\n\n\e[4A\n\e[96m --\n\e[0m "; 
 # read -ep '> ' -i "${wlan[*]}" "iploc"; 
 printf %b "\e[?25l\n    checking ips \e[2m\e[28G [\e[mq\e[2m]\e[muit\n"; 
@@ -19,9 +17,9 @@ for ip in $(seq 1 ${maxip}); do
 if (ping -c 2 ${iploc%.*}.${ip} &>/dev/null); then 
 printf %b "\e[2K\n\e[2K\e[A\e[28G \e[38;5;${ip}m\e[7m ${ip} \e[0m\n\e[K"; 
 ipp="${iploc%.*}.${ip}"; 
-touch $HOME/logs/zz/iplocal/$ipp; 
+touch "${HOME}/logs/zz/iplocal/$ipp"; 
 # printf %b "\e[K\n\n$ipp\e[K\e[A\[K|tee $ipfo"; 
-nmap ${ipp} --system-dns --open -p 22,8022 2>/dev/null|grep -e "open"|cut -f1 -d"/"|tr -s "\n" " " > $HOME/logs/zz/iplocal/${ipp}; fi & disown; 
+nmap "${ipp}" --system-dns --open -p 22,8022 2>/dev/null|grep -e "open"|cut -f1 -d"/"|tr -s "\n" " " > ${HOME}/logs/zz/iplocal/${ipp}; fi & disown; 
 # printf %b "\e[K${iploc%.*}.$i";
 printf %b "\e[K\n\e[K\n\e[2A\e[K    "; 
 printf %b "\e[38;5;$((255 - $ip / 2 * $ip / $ip / 2))m${iploc%.*}.${ip}\e[0m\e[K"; 
@@ -33,21 +31,21 @@ done;
 printf %b "\e[?25h";  
 # printf %b "\e[0m\e[K\n\n----------------\n\n"; 
 # ipends=($(cat $ipt|cut -f4 -d"."; ));
-rm $HOME/logs/zz/iplocal/$iploc 2>/dev/null; 
-iplocal=($(command ls $HOME/logs/zz/iplocal; )); 
+rm ${HOME}/logs/zz/iplocal/$iploc 2>/dev/null; 
+iplocal=($(command ls ${HOME}/logs/zz/iplocal; )); 
 # iplocall=-($iploc);
-# command ls "$HOME/logs/zz/iplocal"; echo; 
-# for ip in ${iplocal[*]}; do (nmap --open $ipp -p 22,8022 --system-dns 2>/dev/null|grep -e "open"|cut -f1 -d"/"|tr -s "\n" " ") > $HOME/logs/zz/iplocal/$ipp; done; 
+# command ls "${HOME}/logs/zz/iplocal"; echo; 
+# for ip in ${iplocal[*]}; do (nmap --open $ipp -p 22,8022 --system-dns 2>/dev/null|grep -e "open"|cut -f1 -d"/"|tr -s "\n" " ") > ${HOME}/logs/zz/iplocal/$ipp; done; 
 printf %b "\e[?25h"; 
 
 ## selection menu 
 lomenu() { 
 # local IFS=$'\n\t '; 
-iplogs=$HOME/logs/zz/iplocal;
+iplogs=${HOME}/logs/zz/iplocal;
 ops=($2); [ "$2" ] || \
 ops=($(for i in  $(command ls -1 $iplogs); do [ "$(command ls ${iplogs}/${i} -s|cut -c1-2)" -gt 0 ] && printf %b "$i:$(cat $iplogs/$i)\n"; done));
 local prompt="$1" index="0" cur="0" count="${#ops[@]}";  
-# ops=($(command ls -1 $HOME/logs/zz/iplocal)); 
+# ops=($(command ls -1 ${HOME}/logs/zz/iplocal)); 
 # local desc=()
 for i in "${!ops[*]}"; do echo;echo;echo; done; 
 printf %b "\e[${#ops[*]}A"; 
@@ -77,17 +75,19 @@ printf -v sel "${ops[$cur]}";
 printf %b "\e[?25h\n\n\e[2A$c5 user: "; read -re -i "aa" "user"; 
 printf %b "\e[?25h\n\n\e[2A$c5 port: "; read -re -i "22" "port"; 
 ####
-printf %b "\e[?25h$c5 connecting to: \e[7m ${u}@${sel} \e[0m\n\n"; 
+printf %b "\e[?25h$c5 connecting to: \e[7m ${user}@${sel} \e[0m\n\n"; 
 #### -p $(cat $logs/$o) 
 echo; 
-sshlatest="${sel/:*/} -l $u -p ${sel/*:/}"; 
+sshlatest="${sel/:*/} -l ${user} -p ${port}"; 
+# ${sel/*:/}
 printf %b "${sshlatest}"|tr -s "\n" " " > $logs/$sel; 
 sleep .5; 
 # printf %b "ssh ${sshlatest[*]}" >> ~/.bash_history; 
 printf %b "\nssh ${sshlatest[@]}";
+history -s "ssh ${sshlatest}; ";
 ssh ${sshlatest}; 
 }; 
-lomenu "open lan ips"; 
+lomenu "open lan ips" && printf %b "\e[96m-\e[${COLUMNS}b\e[0m\n"; 
 }; 
 localan; 
 # history -a; history -n; 
