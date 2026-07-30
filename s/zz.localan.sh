@@ -1,31 +1,32 @@
 #!/bin/bash
 ## discover lan w ping & ssh 
 localan() { 
-local IFS=$' \n\t'; ipf="${HOME}/logs/zz/iplocal"; 
-c6='\e[96m--\e[0m'; c5='    \e[96m--\e[0m'; 
-mkdir -p ${ipf} 2>/dev/null; rm ${ipf}/* 2>/dev/null;  
+local IFS=$' \n\t' ipf="${HOME}/logs/zz/iplocal" c6='\e[96m--\e[0m' c5='    \e[96m--\e[0m'; 
+mkdir -p "${ipf}" 2>/dev/null; rm -rf "${ipf}"/* 2>/dev/null;  
 ####
 [ -s "${HOME}/logs/zz/wlan.log" ] && iploc="$(cat ${HOME}/logs/zz/wlan.log)" || iploc="192.168.0.0"; 
 # printf %b "\n\n\n\n\e[4A\n\e[96m --\n\e[0m "; 
 # read -ep '> ' -i "${wlan[*]}" "iploc"; 
-printf %b "\e[?25l\n    checking ips \e[2m\e[28G [\e[mq\e[2m]\e[muit\n"; 
+printf %b "\e[96m-\e[${COLUMNS}b\e[0m\n"; 
+printf %b "\e[?25l\n\tchecking ips \e[2m\e[28G [\e[mq\e[2m]\e[muit\n"; 
 printf %b "\n\n\n\n\e[4A\n"; 
+printf %b "\e[?25h\n\n\e[2A$c5 localip::"; read -rep ' ' -i "$iploc" "iploc"; 
 # ip -4 n
 maxip="${1:-66}"; 
 for ip in $(seq 1 ${maxip}); do 
 # printf %b "\e[K"; 
-if (ping -c 2 ${iploc%.*}.${ip} &>/dev/null); then 
+if ping -c1 ${iploc%.*}.${ip} &>/dev/null; then 
 printf %b "\e[2K\n\e[2K\e[A\e[28G \e[38;5;${ip}m\e[7m ${ip} \e[0m\n\e[K"; 
-ipp="${iploc%.*}.${ip}"; 
+local ipp="${iploc%.*}.${ip}"; 
 touch "${HOME}/logs/zz/iplocal/$ipp"; 
 # printf %b "\e[K\n\n$ipp\e[K\e[A\[K|tee $ipfo"; 
-nmap "${ipp}" --system-dns --open -p 22,8022 2>/dev/null|grep -e "open"|cut -f1 -d"/"|tr -s "\n" " " > ${HOME}/logs/zz/iplocal/${ipp}; fi & disown; 
+nmap ${ipp} --system-dns --open -p 22,8022 2>/dev/null|grep -e "open"|cut -f1 -d"/"|tr -s "\n" " " > "${HOME}/logs/zz/iplocal/${ipp}"; fi & disown; 
+printf %b "\e[A\e[K    "; 
 # printf %b "\e[K${iploc%.*}.$i";
-printf %b "\e[K\n\e[K\n\e[2A\e[K    "; 
 printf %b "\e[38;5;$((255 - $ip / 2 * $ip / $ip / 2))m${iploc%.*}.${ip}\e[0m\e[K"; 
 read -t 0.1 -sen1 "ny"; 
  # && printf %b "\e[K\n"; 
-[ $ny ] && printf %b "\n\n\e[?25h" && exit 0 &&return 0 && break; 
+[ $ny ] && printf %b "\n\n\e[?25h" && return 0 && break; 
 done; 
 # printf %b "${iploc%.*}.$i\n" >> "$ipt"& disown; \
 printf %b "\e[?25h";  
@@ -72,8 +73,8 @@ printf %b "\e[2K\e[${count}A";
 done; 
 # go up to the beginning to re-render
 printf -v sel "${ops[$cur]}"; 
-printf %b "\e[?25h\n\n\e[2A$c5 user: "; read -re -i "aa" "user"; 
-printf %b "\e[?25h\n\n\e[2A$c5 port: "; read -re -i "22" "port"; 
+printf %b "\e[?25h\n\n\e[2A$c5 user:"; read -rep ' ' -i "aa" "user"; 
+printf %b "\e[?25h\n\n\e[2A$c5 port:"; read -erp ' ' -i "22" "port"; 
 ####
 printf %b "\e[?25h$c5 connecting to: \e[7m ${user}@${sel} \e[0m\n\n"; 
 #### -p $(cat $logs/$o) 
@@ -81,15 +82,15 @@ echo;
 sshlatest="${sel/:*/} -l ${user} -p ${port}"; 
 # ${sel/*:/}
 printf %b "${sshlatest}"|tr -s "\n" " " > $logs/$sel; 
-sleep .5; 
+sleep .05; 
 # printf %b "ssh ${sshlatest[*]}" >> ~/.bash_history; 
 printf %b "\nssh ${sshlatest[@]}";
-history -s "ssh ${sshlatest}; ";
+history -s "ssh ${sshlatest}";
 ssh ${sshlatest}; 
 }; 
 lomenu "open lan ips" && printf %b "\e[96m-\e[${COLUMNS}b\e[0m\n"; 
 }; 
-localan; 
+# localan; 
 # history -a; history -n; 
 # history -s "ssh ${sshlatest}"; 
  
