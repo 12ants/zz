@@ -2,7 +2,6 @@
 ################
 [ -d "$HOME/logs/zz/b" ] || mkdir "$HOME/logs/zz/b" -pm 775 2>/dev/null; 
 [ "$PREFIX" ] && . "${HOME}"/zz/crons/bat.sh & disown; 
-# [ "$PREFIX" ] &&
 [ -e "$HOME/logs/zz/b/battery.log" ] || touch $HOME/logs/zz/b/battery.log; 
 [ -e "$HOME/logs/zz/b/bp.log" ] || touch $HOME/logs/zz/b/bp.log; 
 chmod 775 $HOME/logs/zz/b/bp.log; 
@@ -29,17 +28,16 @@ printf -v "batcap" "/sys/class/power_supply/BAT1/capacity";
 else unset -v batcap batstat; 
 fi; fi; 
 ####
-if [ -e "$batcap" ]; then 
-[ -z "$PREFIX" ] && cat $batcap > "$HOME/logs/zz/b/bp.log" &>/dev/null; 
-[ -z "$PREFIX" ] && cat $batstat > "$HOME/logs/zz/b/braw.log" &>/dev/null; 
+if [ -n "$batcap" ]; then 
+[ -z "$PREFIX" ] && cat $batcap > "$HOME/logs/zz/b/bp.log" 2>/dev/null; 
+[ -z "$PREFIX" ] && cat $batstat > "$HOME/logs/zz/b/braw.log" 2>/dev/null; 
 batp="$(cat $batcap)" && grep -wqi "Charging" "$batstat" && \
 bcharge="\e[0m\e[38;5;42;1m" || bcharge="\e[0m\e[2m"; 
 bcolor="$(printf %b "$((batp / 10 * 4 + 124 - 4))"|tee ~/logs/zz/b/bcolor.log)"; 
-[ -e "$batcap" ] && printf %b "${bcharge}[${re}\e[38;5;${bcolor}m${batp}${bcharge}]$re"; fi; 
+[ -n "$batcap" ] && printf %b "${bcharge}[${re}\e[38;5;${bcolor}m${batp}${bcharge}]$re"; fi; 
 ####
 }; 
 ################
-# [[ "$HOSTNAME" == "localhost" ]] && unset HOSTNAME || \
 if [ "$(hostname)" = localhost ]; then printf -v "_host" %b "[\e[95m${HOSTTYPE}${re}]"; 
 else printf -v "_host" %b "[\e[95m${HOSTNAME}${re}]"; fi; 
 ################
@@ -78,7 +76,8 @@ cc2="$(cat $HOME/logs/zz/idc.log|cut -f3 -d" ")";
 ####
 ((UID == 0)) && id='\e[1;101;97;5mROOT\e[0m'||id='\e[96m\u\e[0m'
 PS1='\e[0m\e[2m[\e[0;1;38;5;$((2 + $?))m$?'$re']\
-['$re'$(_dtime 2>/dev/null)'$re']\
+['$re'$(_bat)'$re']\
+['$re'$(_dtime)'$re']\
 '$re'$(_gits)\
 '$re'$(_gitsu)\
 ['$re'\e[0;48;5;${cc1};38;5;${cc2}m${model:0:12}'$re']\

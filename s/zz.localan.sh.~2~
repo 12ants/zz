@@ -1,6 +1,7 @@
 #!/bin/bash
 ## discover lan w ping & ssh 
 localan() { 
+history -a; 
 local IFS=$' \n\t' ipf="${HOME}/logs/zz/iplocal" c6='\e[96m--\e[0m' c5='    \e[96m--\e[0m'; 
 mkdir -p "${ipf}" 2>/dev/null; rm -rf "${ipf}"/* 2>/dev/null;  
 ####
@@ -10,7 +11,8 @@ mkdir -p "${ipf}" 2>/dev/null; rm -rf "${ipf}"/* 2>/dev/null;
 printf %b "\e[96m-\e[${COLUMNS}b\e[0m\n"; 
 printf %b "\e[?25l\n\tchecking ips \e[2m\e[28G [\e[mq\e[2m]\e[muit\n"; 
 printf %b "\n\n\n\n\e[4A\n"; 
-printf %b "\e[?25h\n\n\e[2A$c5 localip::"; read -rep ' ' -i "$iploc" "iploc"; 
+printf %b "\e[?25h\n\n\e[2A$c5 localip:"; 
+read -rep ' ' -i "$iploc" "iploc"; 
 # ip -4 n
 maxip="${1:-66}"; 
 for ip in $(seq 1 ${maxip}); do 
