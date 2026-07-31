@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 unalias gg 2>/dev/null; 
-gg() { if [ $1 ]; then qq="$@"; else printf %b "\n\n\e[A -- duck: "; read -re "qq"; fi; links "https://lite.duckduckgo.com/lite?q=${qq// /+}"; }; 
+gg() { if [ $1 ]; then qq="$@"; else printf %b "\n\n\e[A -- duck: "; read -re "qq"; fi; elinks "https://lite.duckduckgo.com/lite?q=${qq//\ /+}"; }; 
 # 
 # gg() { 
 # local IFS=$' \n'; 

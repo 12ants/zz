@@ -3,7 +3,13 @@
 #### appa apt getter better 
 unalias appa 2>/dev/null; 
 ####
-appa.get() { local IFS=$'\n\t'; 
+####
+appa() { 
+
+local IFS=$' \n\t'; 
+c2='\x1b[0m\x1b[96m --\x1b[0m'; 
+####
+appa.get() { local IFS=$' \n\t'; 
 printf %b "."; 
 $sudo apt update &>/dev/null; 
 printf %b "."; 
@@ -12,13 +18,23 @@ printf %b ".";
 cat ${HOME}/logs/zz/appa.raw|tr -s "\t " " "|sed -e "s/\/.*\[installed\]/\ \x1b[2m\ [\x1b[0m\x1b[1m\x1b[92mi\x1b[0m\x1b[2m]\ \x1b[92m/g" -e "s/.*\[i\]/\x1b[2m&\ /g" -e "1~3s/\/.*/ \x1b[96m>\x1b[0m\x1b[37m/" -e "s/^$/_/g"|tr -d "\n\t"|sed -e "s/_/\x1b[0m\n/g" -e "/^lib.*/d" | sort > $HOME/logs/zz/appa.log; 
 apha="$(($(($(date +%s) - $(stat -tc %Z $HOME/logs/zz/appa.log)))/3600))"; 
 }; 
+
+# $sudo apt list --verbose 2>/dev/null |tail -n+1 |${HOME}/logs/apt/apt_raw.log; 
+# sed "/Listing\.\.\./d" -i ${HOME}/logs/apt/apt.log; 
+# mkdir ${HOME}/logs/apt -p 2>/dev/null; 
+
 ####
-appa() { 
-local IFS=$'\n\t'; c2='\x1b[0m\x1b[96m --\x1b[0m'; 
+####
+#### GET LIST >>>>
 ####
 ####
+ap="${HOME}/logs/ap"; $sudo apt list --verbose | tail -n+2 > ${ap}.raw; cat ${ap}.raw|sed -e "1~3s/\/.*\w/ =/g" -e "2~3s/$/_._/"|tr -d "\n"|sed -e "s/_._/\n/g" -e "s/\ \=\]/ [i] =/"|sed -E "/^(lib|golang).*/d" > ${ap}.log; 
+#### FORMAT LIST >>>>
+####
+#### DONE LISTA >>>>
 ####
 ####
+
 [ -e $HOME/logs/zz/appa.log ] || (printf %b "\n\n\x1b[A$c2 getting list \x1b[2m...\x1b[0m \n"; appa.get); 
 ####
 # apha="$(($(($(date +%s) - $(stat -tc %Z $HOME/logs/zz/appa.log)))/60))"; printf -v hh %b "$(($(($(date +%s) - $(stat -tc %Z $HOME/logs/zz/appa.log)))/3600))"; 
