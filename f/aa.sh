@@ -19,7 +19,7 @@ cat ${ap}.raw|sed -e "1~3s/\/.*\w/ =/g" -e "2~3s/$/_._/g"|tr -d "\n"|sed -e "s/_
 ##########
 ##########
 ##########
-apap=($(cat ${ap}.log|fzf --bind "change:first" --preview '$sudo apt show {1} 2>/dev/null|grep -vE "(Version|Source|Maintainer|Pre-Depends|Tag|Suggests|Download-Size|Depends|Recommends|::|Breaks|Replaces|Provides|APT-Manual|Conflicts|Section|Priority)"|bat -ppfljs' --preview-window 'top,40%' --tiebreak=begin,end --accept-nth '{1}' || echo && echo && return 5)) || return 6; 
+apap=($(cat ${ap}.log|fzf --bind "change:first" --preview '$sudo apt show {1} 2>/dev/null|grep -vE "(Version|Source|Maintainer|Pre-Depends|Tag|Suggests|Download-Size|Depends|Recommends|::|Breaks|Replaces|Provides|APT-Manual|Conflicts|Section|Priority)"|bat -ppfljs' --preview-window 'top,40%' --tiebreak=begin,end --accept-nth '{1}')) || return 6; 
 ##########
 printf %b "\e[0m\n\n\n\n\e[4A"; 
 ##########
