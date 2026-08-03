@@ -210,10 +210,10 @@ else return cyellow s creset
 args="$@"
 opts="--no-header --extended --processes"
 ipv=0
-tcp=0
-listen=0
+tcp=1
+listen=1
 numeric=1
-short=0
+short=1
 
 # Colors
 [[ -t 1 && "$(tput colors)" -ge 8 ]] && colors=$(tput colors)

@@ -5,15 +5,16 @@ case $- in *i*) ;; *) return;; esac 2>/dev/null;
 [ -z "${PREFIX}" ] && [ -z "${TMUX}" ] && tmux; 
 [ -n "${PREFIX}" ] && [ -z "${TMUX}" ] && exec tmux; 
 ###################
+. ~/zz/_ps1.sh; 
 ###################
-# pgrep -o "tmux" &>/dev/null || exec tmux; 
-# pgrep -o "tmux" >/dev/null || tmux; 
-# [ -z "${TMUX}" ] && tmux; 
-uname -a; 
+uname -a|sort -u|uniq -u; 
 ###################
-shopt -s histappend; shopt -s histverify; 
+shopt -s histappend; 
+shopt -s histverify; 
 ###################
-export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" email='leonljunghorn@gmail.com' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz" HISTTIMEFORMAT=; 
+export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" email='leonljunghorn@gmail.com' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz"; 
+###################
+unset HISTTIMEFORMAT 2>/dev/null; 
 ###################
 ###################
 # printf %b "$PATH"|sed -e "s/\:/\n/g"|sort -u > $HOME/.config/path2.sh; 
@@ -23,13 +24,13 @@ export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR=
 ###################
 ###################
 [ -z "${PREFIX}" ] && [ "${UID}" != 0 ] && export sudo="sudo"; 
+[ -x "$HOME/zz/zapi.sh" ] && source "$HOME/zz/zapi.sh"; 
 ###################
-[ -x "$HOME"/gh/appi/appi.sh ] && source "$HOME"/gh/appi/appi.sh; 
 ###################
 for i in ${zz:-${HOME}/zz}/f/*.sh; do . $i; done; 
 ###################
 . ~/zz/alias.sh; 
-. ~/zz/_ps1.sh; 
+. ~/zz/zapi.sh; 
 ###################
 ###################
 ssh=(${SSH_CONNECTION}); [ -z $ssh ] && ssh=($SSH_CLIENT); 
@@ -44,12 +45,13 @@ export LESSKEYIN="$HOME/.config/lesskey" LESS=''${lessprefix}'-R --tilde --file-
 [ -z $PREFIX ] && ii="$(ip -c -brief -4 a 2>/dev/null|grep -vE "lo |DOWN"|cut -f1 -d"/"|column --table --output-separator "$(printf %b "\e[0;2m") | ")"; 
 [ -z $PREFIX ] && [ -z "$ii" ] && ii=($(ifconfig 2>/dev/null|grep -vE "unspec|lo: |127.0.0.1" |cut -f1,10 -d" "|tr -d "\n"|bat -ppf --language Idris)); 
 ####
-wlan="$(cat $HOME/logs/zz/wlan.log)"; idn1="${wlan/*./}"; idn="$(($(printf %b "${idn1}"|tail -c2) + 0))"; 
+export wlan="$(cat $HOME/logs/zz/wlan.log)"; 
 ####
-. $HOME/zz/i/colors/coala.sh; unset -v idc; declare -a idc; export idc=(${co[idn]}); printf %b "${idc[*]}" > $HOME/logs/zz/idc.log; 
+if [ -e "$HOME/logs/zz/idc.log" ]; then date; else idn1="${wlan/*./}"; idn="$(($(printf %b "${idn1}"|tail -c2) + 0))"; . $HOME/zz/i/colors/coala.sh; unset -v idc; declare -a idc; export idc=(${co[idn]}); printf %b "${idc[*]}" > "$HOME/logs/zz/idc.log"; fi; 
 ####
 _model() { [ $PREFIX ] && modo=($(getprop|grep -E 'vendor.manufacturer|product.manufacturer' -m1 -A1 --group-separator=''|cut -f2- -d' '|tr -s "\n[]" " "; )); [ -z $PREFIX ] && [ -e /sys/devices/virtual/dmi/id/product_family ] && modo=($(for bb in product_family board_vendor board_name bios_vendor sys_vendor; do cat /sys/devices/virtual/dmi/id/${bb} 2>/dev/null|grep -v "O.E.M."; done|uniq -u|tr -s "\n" " ")); moda="$(printf %b "${modo}"|tr -d "[]"|head -c14)"; model="${moda/%\ /}"; printf %b "${modo[*]}"|tee $HOME/logs/zz/model.log; }; 
 ####
 uptime; 
-_model; echo 
+_model; 
+echo 
 ####
