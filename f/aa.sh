@@ -23,9 +23,11 @@ apap=($(cat ${ap}.log|fzf --bind "change:first" --preview '$sudo apt show {1} 2>
 ##########
 printf %b "\e[0m\n\n\n\n\e[4A"; 
 ##########
-for i in ${apap[*]}; do printf %b "\e[0m${i}\n"; 
-# $sudo apt show ${i} 2>/dev/null|grep -e 'Installed-Size'|cut -f2- -d' '; 
+for i in ${apap[*]}; do 
+printf %b "\e[0m${i}\n"; 
+
 done; echo; 
+# $sudo apt show ${i} 2>/dev/null|grep -e 'Installed-Size'|cut -f2- -d' '; 
 ##########
 ##########
 printf %b "\e[0m\n\n\n\n\e[4A"; 
@@ -38,9 +40,9 @@ read -sn1 -p ' ' "aa";
 ##########
 ##########
 case $aa in 
-i) $sudo apt install ${apap[*]};; 
+i|*) $sudo apt install ${apap[*]};; 
 r) $sudo apt remove -y ${apap[*]};; 
-esac; 
+q) echo;; esac; 
 ##########
 ##########
 printf %b "\n\n\e[A $c2 ok \n\n"; 
