@@ -2,12 +2,13 @@
 # very good bash enviorment 
 ###################
 case $- in *i*) ;; *) return;; esac 2>/dev/null; 
+###################
 [ -z "${PREFIX}" ] && [ -z "${TMUX}" ] && tmux; 
 [ -n "${PREFIX}" ] && [ -z "${TMUX}" ] && exec tmux; 
 ###################
 . ~/zz/_ps1.sh; 
 ###################
-uname -a|sort -u|uniq -u; 
+uname -snrmpio|tr " " "\n"|uniq|tr "\n" " "|bat -ppfld --theme DarkNeon
 ###################
 shopt -s histappend; 
 shopt -s histverify; 
@@ -24,13 +25,13 @@ unset HISTTIMEFORMAT 2>/dev/null;
 ###################
 ###################
 [ -z "${PREFIX}" ] && [ "${UID}" != 0 ] && export sudo="sudo"; 
-[ -x "$HOME/zz/zapi.sh" ] && source "$HOME/zz/zapi.sh"; 
+# [ -x "$HOME/zz/zapi.sh" ] && source "$HOME/zz/zapi.sh"; 
 ###################
 ###################
 for i in ${zz:-${HOME}/zz}/f/*.sh; do . $i; done; 
 ###################
 . ~/zz/alias.sh; 
-. ~/zz/zapi.sh; 
+# . ~/zz/zapi.sh; 
 ###################
 ###################
 ssh=(${SSH_CONNECTION}); [ -z $ssh ] && ssh=($SSH_CLIENT); 
@@ -47,7 +48,15 @@ export LESSKEYIN="$HOME/.config/lesskey" LESS=''${lessprefix}'-R --tilde --file-
 ####
 export wlan="$(cat $HOME/logs/zz/wlan.log)"; 
 ####
-if [ -e "$HOME/logs/zz/idc.log" ]; then date; else idn1="${wlan/*./}"; idn="$(($(printf %b "${idn1}"|tail -c2) + 0))"; . $HOME/zz/i/colors/coala.sh; unset -v idc; declare -a idc; export idc=(${co[idn]}); printf %b "${idc[*]}" > "$HOME/logs/zz/idc.log"; fi; 
+if [ -e "$HOME/logs/zz/idc.log" ]; then 
+date; else idn1="${wlan/*./}"; 
+idn="$(($(printf %b "${idn1}"|tail -c2) + 0))"; 
+. $HOME/zz/i/colors/coala.sh; 
+unset -v idc; 
+declare -a idc; 
+export idc=(${co[idn]}); 
+printf %b "${idc[*]}" > "$HOME/logs/zz/idc.log"; 
+fi; 
 ####
 _model() { [ $PREFIX ] && modo=($(getprop|grep -E 'vendor.manufacturer|product.manufacturer' -m1 -A1 --group-separator=''|cut -f2- -d' '|tr -s "\n[]" " "; )); [ -z $PREFIX ] && [ -e /sys/devices/virtual/dmi/id/product_family ] && modo=($(for bb in product_family board_vendor board_name bios_vendor sys_vendor; do cat /sys/devices/virtual/dmi/id/${bb} 2>/dev/null|grep -v "O.E.M."; done|uniq -u|tr -s "\n" " ")); moda="$(printf %b "${modo}"|tr -d "[]"|head -c14)"; model="${moda/%\ /}"; printf %b "${modo[*]}"|tee $HOME/logs/zz/model.log; }; 
 ####
