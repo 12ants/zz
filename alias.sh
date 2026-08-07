@@ -6,6 +6,7 @@
 ####
 alias untar='tar -xvf'; 
 alias zz='cd $HOME/zz; pwd; ls --color=always -pugl'; 
+alias zapi='. "${HOME}/zz/zapi.sh'; 
 alias appi='cd $HOME/gh/appi; pwd; ls --color=always -pugl'; 
 alias zzpp='printf %b "updating [$zz] .";	
 cd $HOME/zz; 
