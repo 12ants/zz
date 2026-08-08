@@ -59,11 +59,19 @@ cc2="$(cat $HOME/logs/zz/idc.log|cut -f3 -d" ")";
 ################
 # . "$HOME//i/colors.sh"; 
 ################
+
 # \e[0;2m'${wlan%.*}'.\e[0;1m'${w[${wlan/*./}]}'${wlan/*./}
 # st() { st=$?; [ $st = 130 ] && printf %b "\e[2A\r"; return $st; }; 
 ################
 # trap 'printf %b "\e[K\e[2A\e[K"' 2; 
 ##
+_tmpcpu() { if [ -e "${HOME}/logs/zz/temp_cpu.log" ]; then 
+tmpc="$(cat ${HOME}/logs/zz/temp_cpu.log|cut -c1-2)"; 
+tcsc=(48 78 77 113 149 143 179 172 208 166 202 196); 
+tt="$((tmpc - 40))";((tt>11)) && tt="11";((tt<0))&&tt="0"; 
+printf %b "\e[0m\e[2m[\e[0m\e[1;38;5;${tcsc[tt]}m${tmpc}\e[0m\e[2m]\e[0m";
+fi; 
+}; 
 # _bp() { "$HOME/zz/s/bp.sh"; }; 
 # ['$re'$(_etime)'$re']\
 # ['$re${w[${wlan/*./}]}'\e[3${c[idn]:13:1}m\e[48;5;${c[idn]:0:4}${model:0:12}'$re']\
@@ -76,7 +84,8 @@ cc2="$(cat $HOME/logs/zz/idc.log|cut -f3 -d" ")";
 ####
 ((UID == 0)) && id='\e[1;101;97;5mROOT\e[0m'||id='\e[96m\u\e[0m'
 PS1='\e[0m\e[2m[\e[0;1;38;5;$((2 + $?))m$?'$re']\
-['$re'$(_bat)'$re']\
+$(_bat)\
+$(_tmpcpu)\
 ['$re'$(_dtime)'$re']\
 '$re'$(_gits)\
 '$re'$(_gitsu)\

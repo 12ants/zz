@@ -7,22 +7,7 @@
 alias untar='tar -xvf'; 
 alias zz='cd $HOME/zz; pwd; ls --color=always -pugl'; 
 alias zapi='. "${HOME}/zz/zapi.sh"'; 
-alias appi='cd $HOME/gh/appi; pwd; ls --color=always -pugl'; 
-alias zzpp='printf %b "updating [$zz] .";	
-cd $HOME/zz; 
-git add ./ &>/dev/null; 
-printf %b ".";	
-git pull -q; 
-printf %b ".";	
-git commit -a -m "${USER}_${modo//\ /}_$(date)" &>/dev/null; 
-printf %b ".";	
-git pull -q; 
-printf %b ".";
-git push -q; 
-printf %b ".";	
-cd $OLDPWD; 
-printf %b " done\n";	
-'; 
+alias tmpcpu='cat ~/logs/t1'; 
 ####
 ####
 unset -f hh 2>/dev/null; 
@@ -64,6 +49,22 @@ t) sudo systemctl set-default multi-user.target;;
 alias fig='figfonts'; 
 alias start='sudo lightdm'; 
 alias la='lsd -l --icon never --group-directories-first --classify --total-size -a --blocks user,size,date,name --date +%H:%M:%S'
+alias zzpp='
+printf %b "updating [$zz] .";	
+cd $HOME/zz; 
+git add ./ &>/dev/null; 
+printf %b ".";	
+git pull -q; 
+printf %b ".";	
+git commit -a -m "${USER}_${modo//\ /}_$(date)" &>/dev/null; 
+printf %b ".";	
+git pull -q; 
+printf %b ".";
+git push -q; 
+printf %b ".";	
+cd $OLDPWD; 
+printf %b " done\n";	
+'; 
 alias bb='if [ "$PREFIX" ]; then \
 tmux display-popup -E -w 100% -h 100% -b none "htop"; else \
 tmux display-popup -E -w 100% -h 100% -b none "sudo btop"; fi '
