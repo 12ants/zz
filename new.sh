@@ -8,12 +8,12 @@ case $- in *i*) ;; *) return;; esac 2>/dev/null;
 ###################
 . ~/zz/_ps1.sh; 
 ###################
-uname -snrmpio|tr " " "\n"|uniq|tr "\n" " "|bat -ppfld --theme DarkNeon
+# uname -snrmpio|tr " " "\n"|uniq|tr "\n" " "|bat -ppfld --theme DarkNeon; 
 ###################
 shopt -s histappend; 
 shopt -s histverify; 
 ###################
-export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" email='leonljunghorn@gmail.com' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz"; 
+export IFS=$' \n\t' PROMPT_COMMAND="history -a" HISTCONTROL="ignoreboth" EDITOR="micro" BAT_THEME="Coldark-Dark" VERSION_CONTROL="numbered" HISTSIZE="12222" mail='leonljunghorn@gmail.com' logs="$HOME/logs" zz="$HOME/zz" start="$HOME/zz"; 
 ###################
 unset HISTTIMEFORMAT 2>/dev/null; 
 ###################
