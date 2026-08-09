@@ -6,7 +6,6 @@ case $- in *i*) ;; *) return;; esac 2>/dev/null;
 [ -z "${PREFIX}" ] && [ -z "${TMUX}" ] && tmux; 
 [ -n "${PREFIX}" ] && [ -z "${TMUX}" ] && exec tmux; 
 ###################
-. ~/zz/_ps1.sh; 
 ###################
 # uname -snrmpio|tr " " "\n"|uniq|tr "\n" " "|bat -ppfld --theme DarkNeon; 
 ###################
@@ -31,6 +30,9 @@ unset HISTTIMEFORMAT 2>/dev/null;
 for i in ${zz:-${HOME}/zz}/f/*.sh; do . $i; done; 
 ###################
 . ~/zz/alias.sh; 
+. ~/zz/_ps1.sh; 
+###################
+###################
 # . ~/zz/zapi.sh; 
 ###################
 ###################
@@ -58,7 +60,19 @@ export idc=(${co[idn]});
 printf %b "${idc[*]}" > "$HOME/logs/zz/idc.log"; 
 fi; 
 ####
-_model() { [ $PREFIX ] && modo=($(getprop|grep -E 'vendor.manufacturer|product.manufacturer' -m1 -A1 --group-separator=''|cut -f2- -d' '|tr -s "\n[]" " "; )); [ -z $PREFIX ] && [ -e /sys/devices/virtual/dmi/id/product_family ] && modo=($(for bb in product_family board_vendor board_name bios_vendor sys_vendor; do cat /sys/devices/virtual/dmi/id/${bb} 2>/dev/null|grep -v "O.E.M."; done|uniq -u|tr -s "\n" " ")); moda="$(printf %b "${modo}"|tr -d "[]"|head -c14)"; model="${moda/%\ /}"; printf %b "${modo[*]}"|tee $HOME/logs/zz/model.log; }; 
+_model() { 
+
+[ -n "${PREFIX}" ] && modo=($(getprop|grep -E 'ro.product.model' -m1 -A1 --group-separator=''|cut -f2- -d' '|tr -s "\n[]" " "; )); 
+
+# vendor.manufacturer|product.manufacturer
+# ro.product.model
+# ro.soc.manufacturer 
+# ro.soc.model
+
+[ -z $PREFIX ] && [ -e /sys/devices/virtual/dmi/id/product_family ] && modo=($(for bb in product_family board_vendor board_name bios_vendor sys_vendor; do cat /sys/devices/virtual/dmi/id/${bb} 2>/dev/null|grep -v "O.E.M."; done|uniq -u|tr -s "\n" " ")); 
+
+moda="$(printf %b "${modo}"|tr -d "[]"|head -c14)"; 
+model="${moda/%\ /}"; printf %b "${modo[*]}"|tee $HOME/logs/zz/model.log; }; 
 ####
 uptime; 
 _model; 
