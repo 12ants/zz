@@ -29,7 +29,7 @@ alias zz.disk='$sudo fdisk -lL=always|grep -vwE "sectors|Sector|I/O"|cut -f2- -d
 alias env='env|sort|k'; 
 alias gh_release_download='mkdir ./rel; ghrel="$(gh release list|sed -n 2p|tr -s " \t" " "|cut -f1 -d" ")"; gh release download $ghrel --dir ./rel'; 
 alias antsup='ssh aa@ants.ftp.sh "sudo apt update; sudo apt upgrade; sudo reboot"'; 
-alias ssss='ssss.sh -sl4|grep -vE "UNCONN"|tr -s " " " "|cut -f1,2,5 -d" "|column --table --output-separator " : "|bat -ppfld'; 
+# alias ssss='ssss.sh -sl4|grep -vE "UNCONN"|tr -s " " " "|cut -f1,2,5 -d" "|column --table --output-separator " : "|bat -ppfld'; 
 alias neew='clear; . crons/hour.sh; printf %b "\e[12B"; new'; 
 alias ss='read -eri "sudo $(tail -n1 $HISTFILE)" kk; eval "$kk"'; 
 alias ssup='history -s "$(printf %b "sudo "; tail -n1 "$HISTFILE")"; history -w; read -ei "$(tail -n1 "$HISTFILE")" "ssss" && ${ssss} || echo ok; '; 
@@ -86,7 +86,7 @@ alias zz='cd $HOME/zz; git status';
 alias f='fzf'; 
 #[ -e $PREFIX/bin/fastfetch ] && fastfetch || neofetch || return 0'; 
 # alias f='fff; cd $(cat $HOME/.cache/fff/.fff_d)'; 
-alias sshaa='mosh aa@ants.ftp.sh||ssh aa@ants.ftp.sh'; 
+alias sshaa='mosh -P 2222 aa@ants.ftp.sh||ssh -p 2222 aa@ants.ftp.sh'; 
 alias zz.moshants='sshaa'; 
 alias zz.path='$EDITOR $HOME/.config/path.sh; '; 
 alias path_change='$EDITOR $HOME/.config/path.sh; '; 
