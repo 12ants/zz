@@ -7,7 +7,7 @@
 alias untar='tar -xvf'; 
 alias zz='cd $HOME/zz; pwd; ls --color=always -pugl'; 
 alias zapi='. "${HOME}/zz/zapi.sh"'; 
-alias 'zz.update_zz'='apto'; 
+alias zz.update_zz='apto'; 
 alias tmpcpu='cat ~/logs/t1'; 
 ####
 ####
@@ -93,7 +93,7 @@ alias zz.path='$EDITOR $HOME/.config/path.sh; ';
 alias path_change='$EDITOR $HOME/.config/path.sh; '; 
 alias patchshow='echo $PATH |tr ":" "\n"|batcat -ppf --language perl --theme OneHalfDark'; 
 # export LESS='-R --file-size --use-color  --incsearch --prompt="(%T) [/]search [n]ext-match [p]rev-match ?f%f .?n?m(%T %i of %m) ..?lt %lt-%lb?L/%L. :byte %bB?s/%s.  .?e(END)  ?x-  Next\:   %x.:?pB  %pB\%..%t "'; 
-alias mmmmmm='printf -b "\n\n\e[A ip: "; read -rp ' ' -i "192.168.0." ppii;  ssh -p 8022 192.168.0.${ppii} "mpv ~/zz/media/money.mp3"'; 
+alias mmmmmm='printf -b "\n\n\e[A ip: "; read -rp " " -i "192.168.0." ppii;  ssh -p 8022 192.168.0.${ppii} "mpv ~/zz/media/money.mp3"'; 
 alias sd='cd /sdcard';
 alias mm='$EDITOR '
 alias qq='cd .. ';
