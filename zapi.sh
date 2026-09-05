@@ -1,4 +1,5 @@
 #!/usr/bin env bash
+export GITHITS_API='ghi-5Uy7TSX6qSfbuv_mAl4LFMU2MMn5mJSi-whEpwMLsuo'; 
 export ACCOUNT_ID='dd8ed57450eda131bce367222b8a1a71'; 
 export BROWSERBASE_API_KEY="bb_live_YS733ivPCoJiIeciT3LjqMVDi0k"; 
 export AI_GATEWAY_API_KEY_2='vck_0hUw7q2WRTEjYf7GJPHI9CjcU0dz5IFZUnRIoHRMZRSYR9DKID19bbX1';
