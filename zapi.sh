@@ -37,7 +37,8 @@ export XAI_API_KEY='xai-aAFxRhETzrSvx0kOJ7G2XRlQKe7bTeHc0ecOuEXtsmpBopB6OBz6zNus
 # export CLOUDFLARE_API_TOKEN="cfat_39jd5jhjE7AffV9sN8rPpadX2LXfRmhd12q4XqTs1c178e60"; 
 # export CLOUDFLARE-API_TOKEN="cfat_h1UCnvL01uJFD8BrdpR3vx6RxEKTA2v4FeRFvYyB631c23af"; 
 export CLOUDFLARE_ACCOUNT_ID="dd8ed57450eda131bce367222b8a1a71"; 
-export CLOUDFLARE_API_TOKEN="cfut_cO2JveLlLNrOUxycwyHuZl8rixLDk2uAQVbYOHp2ee8b0e27"; 
+# cfut_cO2JveLlLNrOUxycwyHuZl8rixLDk2uAQVbYOHp2ee8b0e27"; 
 # export CLOUDFLARE_R2_ACCESS_KEY="93afdb4ce8806ed069afa75d74c54222"; 
 # export CLOUDFLARE_R2_SECRET_KEY="3057a5ccb21bf8758e195623ec8ef9ecc6eaaeef7d3a97f1bce5fb8b14d0603e"; 
 # export CLOUDFLARE_R2_S3_ENDPOINT="https://dd8ed57450eda131bce367222b8a1a71.r2.cloudflarestorage.com"; 
+export CLOUDFLARE_API_TOKEN="cfat_00htfg6sSIuo2ImsEWhePC8WJFzbeq7H5yta82mA68983104"; 
