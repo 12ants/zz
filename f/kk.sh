@@ -141,7 +141,7 @@ dott; printf %b "\e[G";
 printf %b "[${os1} | ${os2}] "|tr -s "\n" " "|bat -ppfljava --theme zenburn; 
 echo; dott; echo; 
 ########## DATE // CALENDAR ########
-. $HOME/zz/f/12calendar.sh; 12calendar; 
+# . $HOME/zz/f/12calendar.sh; 12calendar; 
 #### IP ####
 ####
 ####
