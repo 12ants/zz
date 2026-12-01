@@ -29,6 +29,7 @@ $sudo apt install -y git;
 $sudo apt install -y fzf; 
 $sudo apt install -y bat; 
 $sudo apt install -y batcat; 
+$sudo apt install -y bsdmainutils; 
 ##
 # unset appa done; appa=($(ls -1p $HOME/zz/setup/ap|grep -v '/'|fzf -m -i --cycle --bind 'q:abort' --preview '$sudo apt show {} 2>/dev/null' --preview-window 'right,60%,noborder')); 
 ####
