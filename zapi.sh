@@ -42,3 +42,5 @@ export CLOUDFLARE_ACCOUNT_ID="dd8ed57450eda131bce367222b8a1a71";
 # export CLOUDFLARE_R2_SECRET_KEY="3057a5ccb21bf8758e195623ec8ef9ecc6eaaeef7d3a97f1bce5fb8b14d0603e"; 
 # export CLOUDFLARE_R2_S3_ENDPOINT="https://dd8ed57450eda131bce367222b8a1a71.r2.cloudflarestorage.com"; 
 export CLOUDFLARE_API_TOKEN="cfat_00htfg6sSIuo2ImsEWhePC8WJFzbeq7H5yta82mA68983104"; 
+export CHECKLY_ACCOUNT_ID="9e072c66-aa0b-4780-9cce-868256b57df7"
+export CHECKLY_API_KEY="cu_bacc4a6c2ac64a8085c385936b91ddce"
