@@ -30,7 +30,8 @@ $sudo apt install -y fzf;
 $sudo apt install -y bat; 
 $sudo apt install -y batcat; 
 $sudo apt install -y bsdmainutils; 
-##
+$sudo apt install -y mediainfo
+$sudo apt install -y chafa; 
 # unset appa done; appa=($(ls -1p $HOME/zz/setup/ap|grep -v '/'|fzf -m -i --cycle --bind 'q:abort' --preview '$sudo apt show {} 2>/dev/null' --preview-window 'right,60%,noborder')); 
 ####
 unset appa done; appa=($(ls -1p $HOME/zz/setup/ap|grep -v '/'|fzf -m -i --cycle --preview 'printf %b "\e[1;90m"; $sudo apt show {} 2>/dev/null | sed -e "s/Installed-Size.*/\x1b[4;95m&\x1b[0;190m/" -e "s/Depends/\x1b[4;94m&\x1b[0;1;90m/"' --preview-window "right,$((COLUMNS-28)),noborder" --border 'none' --bind 'q:abort,a:toggle-all' --info 'inline' --header 'kk' --color 'preview-bg:0,bg:234' --wrap word --no-unicode)); 
