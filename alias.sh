@@ -205,7 +205,7 @@ alias zz.info.system='fastfetch -c ~/zz/c/fastfetch/fastfetch66.json';
 
 nam() { kk=$(for i in $(seq $(stty size|cut -f2 -d" ")); do printf %b "-"; done); man $@|col -xb|sed -e "s/^[ ]*//g" -e "s/^$/$kk/g"|bat -pfljava --theme DarkNeon; }; 
 
-alias serve_folder='miniserve -u -D -R -U -s date -c monokai ./'; 
+alias serve_folder='miniserve -u -D -R -U -S date -c monokai ./'; 
 
 alias tmux_new_r='$sudo rm -rf $sudo $PREFIX/tmp/tmux.* 2>/dev/new || $sudo rm rf $PREFIX/var/run/tmux.* 2>/dev/null; tmux'; 
 alias deply="npm run deploy" 
