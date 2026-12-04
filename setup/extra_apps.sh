@@ -8,13 +8,24 @@ printf %b "\e[4H\e[J\e[0m -- \e[48;5;${rr}m updating \e[0m --\n\e[38;5;${rr}m ";
 ##
 rr="$((RANDOM%222))"; 
 IFS=$' \t\n'; 
-[ -z "${PREFIX}" ] && hash sudo 2>/dev/null && sudo="sudo"; 
 ((UID = 0)) && unset sudo 2>/dev/null; 
 printf %b "\e[4H\e[0m -- \e[48;5;${rr}m updating \e[0m --\n\e[38;5;${rr}m "; 
 $sudo apt update; 
+$sudo apt upgrade -y; 
+$sudo apt full-upgrade; 
+$sudo apt dist-upgrade; 
+$sudo apt install -f; 
+$sudo apt --fix-broken install; 
+$sudo dpkg --configure -a; 
+$sudo apt clean; 
+$sudo apt autoclean; 
+$sudo apt remove; 
+$sudo apt autoremove; 
+$sudo apt purge; 
+
+[ -z "${PREFIX}" ] && hash sudo 2>/dev/null && sudo="sudo"; 
 rr="$((RANDOM%222))"; 
 printf %b "\e[4H\e[0m -- \e[48;5;${rr}m upgrading \e[0m --\n\e[38;5;${rr}m "; 
-$sudo apt upgrade -y; 
 printf %b "\e[H\e[J "; 
 # unset IFS; 
 # unset appa apap; 
