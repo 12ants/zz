@@ -1,5 +1,5 @@
 #!/bin/bash
-## gpg aaaa
+## decrypt gpg aaaa
 IFS=$' \n\t'; 
 mkdir ${HOME}/.config 2>/dev/null; 
 mkdir ${HOME}/.config/keys 2>/dev/null; 

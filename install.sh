@@ -82,7 +82,7 @@ hash sudo 2>/dev/null && sudo="sudo";
 hash git || $sudo apt install -y git &>/dev/null; 
 hash gpg || $sudo apt install -y gnupg &>/dev/null; 
 mkdir $HOME/.safe 2>/dev/null; chmod 700 $HOME/.safe 2>/dev/null; 
-gpg --pinentry-mode loopback -qd $zz/c/.pw.gpg > $HOME/.safe/pw.sh; 
+gpg --pinentry-mode loopback -qd $zz/config/.pw.gpg > $HOME/.safe/pw.sh; 
 # printf %b "\n $o downloading ... \n"; 
 cd $zz; . $zz/setup/.menu_setup.sh $zz/setup; 
 # menu_setup "./setup"; 

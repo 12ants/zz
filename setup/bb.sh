@@ -3,7 +3,7 @@
 IFS=$' \n\t'; 
 hash sudo 2>/dev/null && export sudo=sudo; 
 ####
-apts=( "fzf" "lf" "bat" "batcat" "git" "chafa" "mediainfo" "file" "gh" "gnupg" "crontab" "micro" "openssh-server" "tmux" "bash-completion" "fdfind" "bsdmainutils" "fortune" "lsb-release" "btop" ); 
+apts=( "lf" "bat" "batcat" "git" "chafa" "mediainfo" "file" "gh" "gnupg" "crontab" "micro" "openssh-server" "tmux" "bash-completion" "fdfind" "bsdmainutils" "fortune" "lsb-release" "btop" ); 
 debs=( $HOME/zz/setup/debs/*.deb ); 
 bins=( $HOME/zz/setup/bins/* ); 
 colr=( 152 194 149 104 97 116 152 189 187 153 225 254 151 158 141 116 76 133 182 152 175 254 ); 
