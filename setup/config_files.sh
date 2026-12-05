@@ -48,7 +48,7 @@ done;
 [ $PREFIX ] && linksf="$HOME/.links" || linksf="$HOME/.links2"; 
 mkdir $linksf 2>/dev/null; 
 ln -s $start/config/links2/* -t $linksf --backup; 
-mkdir $HOME/bin 2>/dev/null; .sh
+mkdir $HOME/bin 2>/dev/null; 
 ln -s $start/config/ssss.sh $HOME/bin/ssss 2>/dev/null; 
 printf %b "${PATH}:${HOME}/.local/bin:${HOME}/bin" > $HOME/.config/path.sh; 
 chmod 775 $HOME/.config/path.sh; 
